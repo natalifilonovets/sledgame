@@ -30,6 +30,10 @@ button:active,button.down{transform:translateY(3px) scale(.98);filter:brightness
 #tools,#hud,#controls{display:flex;position:absolute;align-items:center;gap:12px;top:var(--safe);right:var(--edge)}
 .round,.chip{background:linear-gradient(#193d68f5,#0e2549f5);border:2px solid #ffe1a3;border-radius:32px;color:#fff4d8;box-shadow:0 3px 0 #0819328c,0 4px 12px #07112e55,inset 0 2px #ffffff25;font-weight:900}
 .round{padding:0;width:clamp(48px,7dvh,66px);height:clamp(48px,7dvh,66px);font-size:clamp(20px,3dvh,30px)}
+#channel{position:absolute;right:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:.45em;padding:.35em .9em .35em .45em;min-height:44px;font-size:clamp(15px,2.4dvh,21px);text-decoration:none;touch-action:manipulation}
+#channel svg{width:1.55em;height:1.55em}
+#channel:hover{background:#154f7e}
+#channel:focus-visible{outline:3px solid white;outline-offset:3px}
 #hud{left:var(--edge);pointer-events:none}
 .totals{display:flex;align-items:center;gap:9px;padding:5px 16px 5px 10px;font-size:clamp(18px,3dvh,28px);height:clamp(48px,7dvh,66px)}
 .totals img{height:1.48em;width:1.48em;object-fit:contain}
@@ -108,8 +112,10 @@ dd{color:var(--teal);font-weight:1000;margin:0}
  .carved.primary{min-height:8.3vw;font-size:2.8vw}
 }
 @media(max-aspect-ratio:9/10){
- #cover:before{background-image:url(assets/portrait.webp)}
- picture{height:100%;width:min(100%,62dvh);mask-image:linear-gradient(to right,transparent,#000 5% 95%,transparent);max-width:100%}
+ #cover:before{background-image:url(assets/portrait.webp);background-position:center top;mask-image:linear-gradient(transparent,#000 20%)}
+ picture{inset:calc(var(--safe) + 32px) 0 0;height:auto;width:min(100%,62dvh);mask-image:linear-gradient(to right,transparent,#000 5% 95%,transparent);max-width:100%}
+ picture img{mask-image:linear-gradient(transparent,#000 4%)}
+ #channel{inset:calc(var(--safe) + 2px) auto auto var(--edge);font-size:clamp(14px,4vw,18px)}
  #menu{top:66%;width:min(76vw,38dvh);left:50%;gap:1.14dvh}
  .carved{font-size:min(5.25vw,2.65dvh);min-height:6.35dvh;padding:.3em .6em}
  .carved.primary{min-height:7.35dvh;font-size:min(6.1vw,3.1dvh)}
